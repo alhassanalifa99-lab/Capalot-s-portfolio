@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Capalot — Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a18;
+    --ink-muted: #6b6b65;
+    --ink-faint: #a8a8a2;
+    --surface: #f7f6f2;
+    --surface-card: #ffffff;
+    --border: rgba(26,26,24,0.1);
+    --accent: #2a5caa;
+    --accent-light: #e8eef9;
+    --accent-mid: #4a7fd4;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,246,242,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 85vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 2rem 4rem;
+    max-width: 820px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-mid);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-bio {
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    max-width: 500px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #1e4a8a; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* SECTION COMMON */
+  section { padding: 5rem 2rem; max-width: 820px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .section-sub {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .skill-pill {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.875rem; font-weight: 400;
+    border: 1.5px solid var(--border);
+    background: var(--surface-card);
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .skill-pill:hover {
+    border-color: var(--accent-mid);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .skill-pill.featured {
+    background: var(--accent-light);
+    border-color: var(--accent-mid);
+    color: var(--accent);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,26,24,0.1); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-number {
+    font-size: 0.75rem; font-weight: 500;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .project-link svg {
+    width: 14px; height: 14px;
+    transition: transform 0.2s;
+  }
+  .project-card:hover .project-link svg { transform: translate(2px, -2px); }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    max-width: 820px; margin: 0 auto;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--ink);
+    border-radius: var(--radius);
+    padding: 3rem;
+    text-align: center;
+  }
+  .contact-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: #fff;
+    letter-spacing: -1px;
+    margin-bottom: 0.75rem;
+  }
+  .contact-box p {
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 22px;
+    border-radius: 100px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link.light {
+    background: #fff;
+    color: var(--ink);
+  }
+  .contact-link.light:hover { background: #f0f0ec; transform: translateY(-1px); }
+  .contact-link.ghost {
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .contact-link.ghost:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Capalot</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag"><span class="hero-dot"></span> Available for work</div>
+  <h1>Building the web,<br><em>one commit</em><br>at a time.</h1>
+  <p class="hero-bio">Junior software developer crafting clean, functional web experiences. Turning ideas into code — one commit at a time.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View projects ↓</a>
+    <a href="#contact" class="btn btn-outline">Get in touch</a>
+  </div>
+</div>
+
+<hr/>
+
+<!-- ABOUT / SKILLS -->
+<section id="about" class="fade-in">
+  <p class="section-label">Skills</p>
+  <h2 class="section-title">What I work with</h2>
+  <p class="section-sub">Building modern web apps and software, with a focus on clean code and AI-assisted development.</p>
+  <div class="skills-grid">
+    <span class="skill-pill featured">Web Development</span>
+    <span class="skill-pill featured">Software Creation</span>
+    <span class="skill-pill featured">AI-Assisted Dev</span>
+    <span class="skill-pill">Frontend</span>
+    <span class="skill-pill">Backend</span>
+    <span class="skill-pill">UI/UX</span>
+    <span class="skill-pill">JavaScript</span>
+    <span class="skill-pill">Vercel Deployments</span>
+    <span class="skill-pill">Clean Code</span>
+  </div>
+</section>
+
+<hr/>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Selected projects</h2>
+  <p class="section-sub">A few things I've built recently. Each one solving a real-world problem.</p>
+  <div class="projects-grid">
+
+    <a href="https://getworkwatch.site/" class="project-card" target="_blank" rel="noopener">
+      <p class="project-number">01</p>
+      <p class="project-name">WorkWatch</p>
+      <p class="project-desc">Workforce tracking platform with geofenced check-ins, real-time team visibility, and multi-site management for businesses.</p>
+      <span class="project-link">
+        Visit site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </span>
+    </a>
+
+    <a href="https://pos-system-murex-chi.vercel.app/" class="project-card" target="_blank" rel="noopener">
+      <p class="project-number">02</p>
+      <p class="project-name">POS System</p>
+      <p class="project-desc">A clean and functional point-of-sale system designed for retail and small businesses to streamline transactions.</p>
+      <span class="project-link">
+        Visit site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </span>
+    </a>
+
+    <a href="https://katifa-man-business.vercel.app/" class="project-card" target="_blank" rel="noopener">
+      <p class="project-number">03</p>
+      <p class="project-name">Katifa Man Business</p>
+      <p class="project-desc">A business website crafted for a local brand — showcasing products and services with a professional, polished look.</p>
+      <span class="project-link">
+        Visit site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </span>
+    </a>
+
+    <a href="https://odogwu-automobile.vercel.app/" class="project-card" target="_blank" rel="noopener">
+      <p class="project-number">04</p>
+      <p class="project-name">Odogwu Automobile</p>
+      <p class="project-desc">A sleek automotive business site built to showcase vehicles and services, giving the brand a strong digital presence.</p>
+      <span class="project-link">
+        Visit site
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </span>
+    </a>
+
+  </div>
+</section>
+
+<hr/>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="contact-box">
+    <h2>Let's build something.</h2>
+    <p>Have a project in mind? I'd love to hear about it.</p>
+    <div class="contact-links">
+      <a href="mailto:alhassanalifa99@gmail.com" class="contact-link light">
+        ✉ alhassanalifa99@gmail.com
+      </a>
+      <a href="https://github.com/alhassanalifa99-lab" class="contact-link ghost" target="_blank" rel="noopener">
+        ⌥ GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Capalot. Built with care.
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
